@@ -1,0 +1,379 @@
+ 
+         * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Inter', sans-serif;
+        }
+  
+        body {
+          background: radial-gradient(circle at 20% 30%, #12181b, #0b0f12);
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 1.5rem;
+          transition: background 0.3s ease;
+        }
+  
+        /* dark glass container — deep, blurry, sophisticated */
+        .container {
+          max-width: 800px;
+          width: 100%;
+          background: rgba(10, 20, 28, 0.65);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-radius: 44px;
+          padding: 2.5rem 2rem;
+          box-shadow: 
+            0 25px 40px -12px rgba(0, 0, 0, 0.7),
+            0 2px 4px rgba(10, 210, 255, 0.05) inset,
+            0 -2px 4px rgba(0, 0, 0, 0.5) inset;
+          border: 1px solid rgba(80, 180, 255, 0.18);
+          transition: all 0.3s;
+        }
+  
+        h1 {
+          font-size: 2.2rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin-bottom: 0.2rem;
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          color: #e3f0ff;
+          border-bottom: 2px solid rgba(0, 199, 255, 0.2);
+          padding-bottom: 0.7rem;
+          text-shadow: 0 2px 5px rgba(0, 180, 255, 0.2);
+        }
+  
+        h1:before {
+          content: '🌙';  /* moon indicating dark mode */
+          font-size: 2rem;
+          filter: drop-shadow(0 0 6px #00c3ff);
+        }
+  
+        h2 {
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #c4e2ff;
+          margin-top: 2.2rem;
+          margin-bottom: 1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          letter-spacing: -0.01em;
+          text-shadow: 0 1px 4px rgba(0,150,255,0.15);
+        }
+  
+        h2 i {
+          color: #5dc9ff;
+          font-size: 1.2rem;
+          filter: drop-shadow(0 0 6px #0077ff66);
+        }
+  
+        /* form — dark elegant */
+        #expense-form {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1rem;
+          margin-top: 1.2rem;
+          align-items: center;
+        }
+  
+        .input-icon {
+          position: relative;
+          flex: 1 1 200px;
+          display: flex;
+          align-items: center;
+        }
+  
+        .input-icon i {
+          position: absolute;
+          left: 18px;
+          color: #7bb2d9;
+          font-size: 1rem;
+          pointer-events: none;
+          text-shadow: 0 0 6px #0095ff;
+          opacity: 0.8;
+        }
+  
+        #expense-name, #expense-amount {
+          width: 100%;
+          padding: 0.9rem 1rem 0.9rem 2.8rem;
+          border: none;
+          border-radius: 60px;
+          background: rgba(18, 35, 48, 0.7);
+          box-shadow: 
+            0 6px 14px rgba(0,0,0,0.4),
+            0 2px 2px rgba(255,255,255,0.02) inset,
+            0 0 0 1px rgba(80, 190, 255, 0.2) inset;
+          font-size: 1rem;
+          font-weight: 500;
+          color: #f0f9ff;
+          transition: all 0.2s ease;
+          backdrop-filter: blur(4px);
+        }
+  
+        #expense-name:focus, #expense-amount:focus {
+          outline: none;
+          background: rgba(12, 40, 58, 0.9);
+          box-shadow: 
+            0 10px 20px -8px rgba(0, 180, 255, 0.5),
+            0 0 0 3px rgba(0, 191, 255, 0.2),
+            0 0 15px #0088ff70;
+        }
+  
+        #expense-name::placeholder, #expense-amount::placeholder {
+          color: #a0c4e0;
+          font-weight: 400;
+          opacity: 0.6;
+        }
+  
+        button {
+          background: linear-gradient(145deg, #0f4b6e, #0a3148);
+          border: none;
+          padding: 0.9rem 2.2rem;
+          border-radius: 60px;
+          color: white;
+          font-weight: 600;
+          font-size: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.6rem;
+          cursor: pointer;
+          transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          border: 1px solid rgba(0, 200, 255, 0.35);
+          box-shadow: 
+            0 8px 18px -6px rgba(0,0,0,0.7),
+            0 0 0 1px rgba(0, 200, 255, 0.2) inset,
+            0 0 12px #005c8c40;
+          letter-spacing: 0.3px;
+          text-shadow: 0 1px 2px black;
+        }
+  
+        button i {
+          font-size: 0.95rem;
+          filter: drop-shadow(0 0 5px cyan);
+        }
+  
+        button:hover {
+          background: linear-gradient(145deg, #166b99, #0e3d5e);
+          transform: scale(1.02);
+          box-shadow: 0 12px 26px -6px #000, 0 0 18px #0099ff;
+          border-color: rgba(0, 225, 255, 0.6);
+        }
+  
+        button:active {
+          transform: scale(0.98);
+        }
+  
+        /* expense list — dark glass cards */
+        #expense-list {
+          list-style: none;
+          margin: 1.8rem 0 1.2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.8rem;
+        }
+  
+        .expense-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.9rem 1.5rem;
+          background: rgba(8, 28, 40, 0.55);
+          backdrop-filter: blur(12px);
+          border-radius: 100px;
+          border: 1px solid rgba(0, 199, 255, 0.22);
+          box-shadow: 0 8px 14px -6px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.02) inset;
+          transition: all 0.25s;
+          animation: fadeSlide 0.3s ease;
+        }
+  
+        .expense-item:hover {
+          background: rgba(12, 48, 70, 0.8);
+          border-color: rgba(0, 212, 255, 0.5);
+          box-shadow: 0 14px 22px -10px black, 0 0 18px #00a6ff2e;
+          transform: translateY(-2px);
+        }
+  
+        .expense-info {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          font-weight: 500;
+        }
+  
+        .expense-info i {
+          color: #97deff;
+          font-size: 1rem;
+          width: 1.8rem;
+          height: 1.8rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(0, 162, 255, 0.18);
+          border-radius: 50%;
+          border: 1px solid #00c3ff55;
+          box-shadow: 0 0 10px #0055ff40;
+        }
+  
+        .expense-name {
+          color: #e8f3ff;
+          font-weight: 600;
+          font-size: 1.05rem;
+          letter-spacing: -0.2px;
+          text-shadow: 0 1px 4px black;
+        }
+  
+        .expense-amount {
+          font-weight: 700;
+          color: #caf0fe;
+          background: rgba(0, 139, 188, 0.22);
+          padding: 0.25rem 1.1rem;
+          border-radius: 40px;
+          font-size: 1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.2rem;
+          border: 1px solid rgba(0, 225, 255, 0.36);
+          backdrop-filter: blur(4px);
+          box-shadow: 0 0 6px #0099ff1a;
+        }
+  
+        .expense-amount::before {
+          content: '$';
+          font-weight: 600;
+          color: #b2ebff;
+        }
+  
+        .delete-btn {
+          background: none;
+          border: none;
+          color: #87b9d6;
+          cursor: pointer;
+          font-size: 1.1rem;
+          padding: 0.5rem;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s;
+          width: 2.2rem;
+          height: 2.2rem;
+          text-shadow: 0 0 6px black;
+        }
+  
+        .delete-btn:hover {
+          background: rgba(255, 70, 70, 0.2);
+          color: #ff8f8f;
+          transform: scale(1.15);
+          box-shadow: 0 0 16px #ff4444;
+          border: 1px solid #ff8888;
+        }
+  
+        .delete-btn i {
+          pointer-events: none;
+        }
+  
+        /* total card — dark, glowing accent */
+        #total {
+          margin-top: 2rem;
+          padding: 1.5rem 2rem;
+          background: rgba(0, 20, 35, 0.7);
+          backdrop-filter: blur(16px);
+          border-radius: 60px;
+          border: 1px solid rgba(0, 210, 255, 0.35);
+          box-shadow: 0 15px 22px -10px black, 0 0 30px #005c8c30;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          transition: all 0.2s;
+        }
+  
+        #total h3 {
+          font-size: 1.6rem;
+          font-weight: 700;
+          color: #daf0ff;
+          display: flex;
+          align-items: center;
+          gap: 0.7rem;
+          letter-spacing: -0.01em;
+          text-shadow: 0 2px 6px black;
+        }
+  
+        #total-amount {
+          background: linear-gradient(145deg, #0a4868, #032a41);
+          color: white;
+          padding: 0.25rem 1.2rem;
+          border-radius: 80px;
+          font-size: 1.7rem;
+          font-weight: 700;
+          margin-left: 0.5rem;
+          border: 1px solid rgba(0, 230, 255, 0.6);
+          box-shadow: 0 6px 16px -2px black, 0 0 20px #0095ff;
+          display: inline-block;
+          line-height: 1.4;
+          text-shadow: 0 0 10px cyan;
+        }
+  
+        /* empty state — dark, subtle */
+        .empty-message {
+          text-align: center;
+          color: #a0ccf0;
+          padding: 2rem 1rem;
+          font-style: italic;
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+          background: rgba(0, 44, 65, 0.35);
+          border-radius: 60px;
+          backdrop-filter: blur(8px);
+          font-weight: 500;
+          border: 1px dashed #00a6ff55;
+        }
+  
+        .empty-message i {
+          font-size: 2rem;
+          margin-bottom: 0.3rem;
+          opacity: 0.9;
+          color: #6ec3ff;
+          filter: drop-shadow(0 0 8px #006eff);
+        }
+  
+        @keyframes fadeSlide {
+          0% { opacity: 0; transform: translateY(12px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+  
+        /* responsive adjustments */
+        @media (max-width: 550px) {
+          .container { padding: 1.8rem 1.2rem; }
+          h1 { font-size: 1.8rem; }
+          #expense-form { flex-direction: column; }
+          button { width: 100%; }
+          #total { flex-direction: column; text-align: center; gap: 0.8rem; }
+          .expense-item { padding: 0.8rem 1.2rem; }
+        }
+  
+        /* subtle background glow orbs for dark depth */
+        .container::after {
+          content: '';
+          position: absolute;
+          top: -10%; left: -10%; right: -10%; bottom: -10%;
+          background: radial-gradient(circle at 70% 20%, rgba(0, 180, 255, 0.08) 0%, transparent 60%);
+          z-index: -1;
+          pointer-events: none;
+        }
+  
+        .container {
+          position: relative;
+          overflow: hidden;
+        }
+  
+        /* additional dark touches */
+        .fa-chevron-right, .fa-coffee, .fa-tag {
+          filter: drop-shadow(0 0 6px #00d9ff);
+        }
